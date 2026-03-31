@@ -50,7 +50,7 @@ export async function GET() {
       const tokens = await refreshAccessToken(refreshToken);
       if (tokens.access_token) {
         accessToken = tokens.access_token;
-        res = await fetchCalendarEvents(accessToken);
+        res = await fetchCalendarEvents(accessToken!);
       }
     }
 

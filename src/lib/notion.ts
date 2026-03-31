@@ -13,7 +13,7 @@ interface BriefingRecord {
 export async function saveBriefingToNotion(record: BriefingRecord) {
   const today = new Date().toISOString().split("T")[0];
 
-  return notion.pages.create({
+  return (notion as any).pages.create({
     parent: { database_id: databaseId },
     properties: {
       브리핑: {
@@ -33,20 +33,4 @@ export async function saveBriefingToNotion(record: BriefingRecord) {
       },
     },
   });
-}
-
-export async function getTodayBriefing() {
-  const today = new Date().toISOString().split("T")[0];
-
-  const res = await notion.databases.query({
-    database_id: databaseId,
-    filter: {
-      property: "날짜",
-      date: { equals: today },
-    },
-    sorts: [{ timestamp: "created_time", direction: "descending" }],
-    page_size: 1,
-  });
-
-  return res.results[0] || null;
 }
